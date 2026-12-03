@@ -1,0 +1,44 @@
+/// Actual pieces by part and FY (Apr-Mar). FY26-27 = Apr-Oct 2026 only. Source: BigQuery condenser_pilot.sales_by_product_fy, 24 Nov 2026.
+table 'Sales FY'
+	lineageTag: 7216ca2a-fbed-447b-9166-4e0dd486904c
+
+	column 'Part No'
+		dataType: string
+		lineageTag: 25c92ff6-6655-43f8-8a88-7e0041a6e93f
+		summarizeBy: none
+		sourceColumn: Part No
+
+		annotation SummarizationSetBy = User
+
+	column 'FY Start'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: db086cb5-c8e2-4c13-83f1-b82e2e73cd10
+		summarizeBy: none
+		sourceColumn: FY Start
+
+		annotation SummarizationSetBy = User
+
+	column Pcs
+		dataType: double
+		formatString: #,0.0
+		lineageTag: b9a8404c-c211-4bc0-a618-5ad7bf0d129f
+		summarizeBy: sum
+		sourceColumn: Pcs
+
+		annotation SummarizationSetBy = User
+
+	partition 'Sales FY' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_sales_fy.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"Part No", type text}, {"FY Start", Int64.Type}, {"Pcs", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

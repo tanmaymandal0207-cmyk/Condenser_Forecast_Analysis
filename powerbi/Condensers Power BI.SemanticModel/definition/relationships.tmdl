@@ -1,0 +1,29 @@
+relationship 86a71bb6-f238-44ac-81a5-2930a3b495ac
+	fromColumn: 'Sales FY'.'Part No'
+	toColumn: Part.'Part No'
+
+relationship 505d45ed-0aaf-4b59-9737-d744d5233cb1
+	fromColumn: Forecast.'Part No'
+	toColumn: Part.'Part No'
+
+relationship b19bd265-1883-41e5-b680-a6e166d2922b
+	fromColumn: Part.Family
+	toColumn: Family.Family
+
+relationship 783c2262-63c2-4c17-b396-032a4102afd5
+	fromColumn: 'Sales FY'.'FY Start'
+	toColumn: FY.'FY Start'
+
+relationship b1b2111d-c9aa-4f66-80ff-5471b91990c0
+	fromColumn: Forecast.Month
+	toColumn: Month.Month
+
+relationship 33053d72-8bc0-4cd2-a9d8-4a853cc78b9e
+	fromColumn: Month.'FY Start'
+	toColumn: FY.'FY Start'
+
+relationship b5d840c3-f9a3-4b60-ae46-6aa7ec5b3596
+	isActive: false
+	fromColumn: Forecast.'Order Month'
+	toColumn: Month.Month
+

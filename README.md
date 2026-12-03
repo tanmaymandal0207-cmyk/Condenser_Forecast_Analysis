@@ -6,15 +6,17 @@
   <img alt="Excel" src="https://img.shields.io/badge/Excel-Power%20Query-217346?logo=microsoftexcel&logoColor=white">
   <img alt="BigQuery" src="https://img.shields.io/badge/BigQuery-SQL-4285F4?logo=googlebigquery&logoColor=white">
   <img alt="Python" src="https://img.shields.io/badge/Python-pandas-3776AB?logo=python&logoColor=white">
+  <img alt="Power BI" src="https://img.shields.io/badge/Power%20BI-DAX%20%C2%B7%20PBIP-F2C811?logo=powerbi&logoColor=black">
   <img alt="Period" src="https://img.shields.io/badge/history-Apr%202009%20%E2%80%93%20Oct%202026-0B2038">
   <img alt="Domain" src="https://img.shields.io/badge/domain-automotive%20aftermarket-0B2038">
-  <img alt="Status" src="https://img.shields.io/badge/status-data%20migrated%20%C2%B7%20awaiting%20client%20confirmation-1D6EF7">
+  <img alt="Status" src="https://img.shields.io/badge/status-forecast%20dashboard%20delivered-1D6EF7">
 </p>
 
 <p align="center">
   <a href="#-business-question">Question</a> ·
   <a href="#-key-observations">Observations</a> ·
   <a href="#️-phase-2-forecasting-pilot-data-foundation">Pilot</a> ·
+  <a href="#-phase-3-forecast--power-bi-dashboard">Dashboard</a> ·
   <a href="#-methodology">Methodology</a> ·
   <a href="#️-data-limitations">Limitations</a> ·
   <a href="#-repository-structure">Structure</a> ·
@@ -32,12 +34,13 @@ It looks at the historical dispatch pattern of AC condensers for the Maruti Suzu
 
 **Scope:** challan dispatch history Apr 2009 – May 2019 · PC-86207 and related Swift condenser codes · distributor purchasing · vehicle cohorts · indicative competitor pricing.
 
-The project now runs in two phases:
+The project now runs in three phases:
 
 | Phase | Question | Status |
 |---|---|---|
 | **1. Demand-gap study** | Why did PC-86207 fall from ~580 to ~40 units a year? | First draft, under validation |
-| **2. Forecasting pilot** | Can condenser demand be forecast from past trends and external factors? | Data foundation built (Apr 2009 – Oct 2026); forecasting next |
+| **2. Forecasting pilot** | Can condenser demand be forecast from past trends and external factors? | Data foundation built (Apr 2009 – Oct 2026) |
+| **3. Forecast & dashboard** | How much of each part should purchasing order, and when? | Forecast and Power BI dashboard delivered to the client (Dec 2026) |
 
 Phase 2 was requested by the client after the first draft. It starts with condensers only; other parts follow in later stages.
 
@@ -104,6 +107,31 @@ xychart-beta
 
 Design and rules: [data model](docs/data-model.md) · SQL: [`sql/`](sql/) · Excel loader: [`pipeline/`](pipeline/).
 
+## 📊 Phase 3: Forecast & Power BI Dashboard
+
+The client's purchasing team orders about **6 months** ahead of stock arriving, so they needed a forecast by part, not only a total. I built a **run-rate × product-lifecycle** forecast across all **135 car families / 354 parts** and a Power BI dashboard for management and purchasing.
+
+```mermaid
+flowchart LR
+    A[("BigQuery<br/>sales_by_product_fy<br/>337,777.5 pcs")] --> B["Python build<br/>families · lifecycle curve<br/>seasonality · backtest"]
+    L["Lifecycle study<br/>49 ended car families"] --> B
+    B --> C["Forecast by part & month<br/>Nov 2026 – Mar 2029<br/>low · base · high"]
+    C --> D["Power BI semantic model<br/>star schema · 50 DAX measures"]
+    D --> E["6 report pages<br/>overview · order plan · buy plan<br/>part explorer · lifecycle · method"]
+```
+
+| Result (base case) | Pieces |
+|---|---|
+| FY 2025–26 actual | 16,270 |
+| FY 2026–27 outlook (Apr–Oct actual + Nov–Mar forecast) | **21,337** (+31%) |
+| FY 2027–28 forecast | **18,326** (band 9,835 – 26,818) |
+| FY 2028–29 forecast | **15,607** (band 7,978 – 23,236) |
+| Feb–Jun 2027 peak season | 11,921 base · 16,565 high |
+
+**How far to trust it:** backtested on past years, family-level error (WAPE) was 40–59% one year ahead, and the method tends to forecast low for small families. The dashboard therefore shows a band everywhere and offers a *with-safety* order quantity. Actual sales tie exactly to BigQuery; forecasts and order quantities are estimates.
+
+Method and backtest: [forecast method](docs/forecast-method.md) · Dashboard pages, model and scripts: [`powerbi/`](powerbi/).
+
 ## 🧭 Methodology
 
 1. **Data preparation:** standardise challan product descriptions and resolve inconsistent product references.
@@ -116,7 +144,7 @@ Design and rules: [data model](docs/data-model.md) · SQL: [`sql/`](sql/) · Exc
 
 Terms are defined in the [glossary](docs/glossary.md).
 
-**Tools:** Excel · Power Query · XLOOKUP and fuzzy matching · pivot aggregation · cohort analysis · aftermarket desk research · Google BigQuery (SQL views, star schema) · Python (pandas) for loading and reconciling the yearly Excel files.
+**Tools:** Excel · Power Query · XLOOKUP and fuzzy matching · pivot aggregation · cohort analysis · aftermarket desk research · Google BigQuery (SQL views, star schema) · Python (pandas) for loading and reconciling the yearly Excel files and building the forecast · Power BI (PBIP, TMDL, DAX) for the forecast dashboard.
 
 ## ⚠️ Data Limitations
 
@@ -141,9 +169,13 @@ Condenser_Forecast_Analysis/
 ├── docs/
 │   ├── glossary.md                 challan, fitment, PC- codes and other terms
 │   ├── data-requirements.md        data request list for the validation steps
-│   └── data-model.md               Phase 2 star schema, grain and source cut-over rules
+│   ├── data-model.md               Phase 2 star schema, grain and source cut-over rules
+│   └── forecast-method.md          Phase 3 forecast method, backtest and buy-plan rules
 ├── sql/                            BigQuery: load checks, code decisions, condenser series
 ├── pipeline/                       Python loader for the yearly Excel files
+├── powerbi/                        Phase 3 Power BI project (PBIP): report, TMDL model, build scripts
+│   ├── reference/                  lifecycle curve, seasonality, backtest accuracy (aggregates)
+│   └── scripts/                    forecast build and model/report generators
 ├── research/
 │   ├── README.md
 │   └── 01-first-draft.md           original working draft, kept unchanged for traceability
@@ -158,7 +190,7 @@ Source challans, distributor-level transactions and price lists are **not** publ
 
 ## 🚦 Status & Next Steps
 
-**Phase 1:** first draft, under validation. **Phase 2:** condenser data migrated and checked; waiting on the client's answers to open items A–F.
+**Phase 1:** first draft, under validation. **Phase 2:** condenser data migrated and checked; some open items still with the client. **Phase 3:** forecast and Power BI dashboard delivered (Dec 2026); next is adding stock on hand and open purchase orders so the buy plan becomes a net order plan.
 
 The data needed for each step below, and the checks it must pass, is listed in [data requirements](docs/data-requirements.md).
 
@@ -167,7 +199,10 @@ The data needed for each step below, and the checks it must pass, is listed in [
 | 1 | Load 2019–2026 Excel files and the challan register into one database | 2 | ✅ Done |
 | 2 | Resolve old challan codes against the master list | 2 | ✅ Done (47 of 47) |
 | 3 | Confirm 170 new 2019–2026 codes, the FY 2022–23 spike and the Apr–May 2019 overlap | 2 | ⏳ With client |
-| 4 | Quarterly forecast: trend, seasonality, baseline | 2 | Next |
+| 4 | Forecast: run-rate × lifecycle curve, seasonality, low/base/high band, backtest | 3 | ✅ Done |
+| 4a | Power BI dashboard with part-level order plan | 3 | ✅ Delivered |
+| 4b | Add stock on hand and open POs to turn gross need into net orders | 3 | Next |
+| 4c | Client to confirm launch years flagged on the Method page | 3 | ⏳ With client |
 | 5 | Add external factors: raw materials, crude oil, sea freight, car sales | 2 | Later |
 | 6 | Classify PC-86539 (and other multi-fitment codes) by vehicle application | 1 | Open |
 | 7 | Test supplier substitution at distributor level using full purchase history | 1 | Open |
@@ -178,6 +213,7 @@ The data needed for each step below, and the checks it must pass, is listed in [
 
 - [Inventory Reconciliation](https://github.com/tanmaymandal0207-cmyk/inventory-reconciliation): challan vs stock reconciliation with an audit register, using the same anonymised `PC-` part codes
 - [Commercial Intelligence Dashboard](https://github.com/tanmaymandal0207-cmyk/Commercial-Intelligence-Dashboard): Power BI revenue, pricing and lifecycle analysis across an automotive product portfolio
+- [Sewing Floor Dashboard](https://github.com/tanmaymandal0207-cmyk/sewing-floor-dashboard): Power BI sewing progress vs plan for a garment unit
 - [SQL Business Problems](https://github.com/tanmaymandal0207-cmyk/sql-business-problems): problem → SQL → validation case studies in BigQuery
 
 ## 🔒 Data Privacy

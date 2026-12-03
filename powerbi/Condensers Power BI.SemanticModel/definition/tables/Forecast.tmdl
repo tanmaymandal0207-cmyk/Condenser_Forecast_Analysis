@@ -1,0 +1,95 @@
+/// Monthly forecast Nov 2026 - Mar 2029 by part: base and low/high planning band.
+table Forecast
+	lineageTag: 7e82eb40-ad78-47df-9bb9-ec0ef13ca91b
+
+	column 'Part No'
+		dataType: string
+		lineageTag: 9ba1008f-5d1d-48be-9816-a2144614110e
+		summarizeBy: none
+		sourceColumn: Part No
+
+		annotation SummarizationSetBy = User
+
+	column Month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 806b4215-ae4c-4dae-80f0-6deb8644ee5c
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'FY Start'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 0f5c7e0a-4d4a-4d7e-91b6-7b22e8b6f05b
+		summarizeBy: none
+		sourceColumn: FY Start
+
+		annotation SummarizationSetBy = User
+
+	column Base
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 4206c242-e644-4e00-ae3b-1021d1bdc50e
+		summarizeBy: sum
+		sourceColumn: Base
+
+		annotation SummarizationSetBy = User
+
+	column Low
+		dataType: double
+		formatString: #,0.0
+		lineageTag: 54d9bacf-cd3e-44b5-803a-c621842bb21d
+		summarizeBy: sum
+		sourceColumn: Low
+
+		annotation SummarizationSetBy = User
+
+	column High
+		dataType: double
+		formatString: #,0.0
+		lineageTag: cc2c1bec-e5b5-4d3c-a7f6-57845d34fde4
+		summarizeBy: sum
+		sourceColumn: High
+
+		annotation SummarizationSetBy = User
+
+	column 'Order Month'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 8089877b-3809-49d2-aaaf-fa69bdd05c75
+		summarizeBy: none
+		sourceColumn: Order Month
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Order Status'
+		dataType: string
+		lineageTag: 17bed36f-a8e6-4b76-a3ae-fa7393df9b67
+		summarizeBy: none
+		sourceColumn: Order Status
+
+		annotation SummarizationSetBy = User
+
+	partition Forecast = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "fact_forecast_month.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"Part No", type text}, {"Month", type date}, {"FY Start", Int64.Type}, {"Base", type number}, {"Low", type number}, {"High", type number}}, "en-US"),
+				    OrderMonth = Table.AddColumn(Typed, "Order Month", each Date.AddMonths([Month], -LeadTimeMonths), type date),
+				    ThisQuarter = Date.StartOfQuarter(Date.From(DateTime.LocalNow())),
+				    Status = Table.AddColumn(OrderMonth, "Order Status", each if [Order Month] < ThisQuarter then "1 Past due - should already be on order" else if [Order Month] < Date.AddMonths(ThisQuarter, 3) then "2 Place now (this quarter)" else if [Order Month] < Date.AddMonths(ThisQuarter, 6) then "3 Next quarter" else "4 Later", type text)
+				in
+				    Status
+
+	annotation PBI_ResultType = Table
+

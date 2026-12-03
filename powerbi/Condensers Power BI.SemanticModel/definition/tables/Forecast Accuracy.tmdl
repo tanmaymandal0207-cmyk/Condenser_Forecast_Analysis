@@ -1,0 +1,60 @@
+/// Backtest of the method (origins FY21-22, FY23-24, FY24-25). WAPE by volume tier sets the low/high band.
+table 'Forecast Accuracy'
+	lineageTag: 3e7cddb7-a1de-476f-afeb-fe55397fb1ae
+
+	column Horizon
+		dataType: string
+		lineageTag: bc645f10-1e18-4d8f-9e2e-21f0347a083c
+		summarizeBy: none
+		sourceColumn: Horizon
+
+		annotation SummarizationSetBy = User
+
+	column 'Volume Tier'
+		dataType: string
+		lineageTag: 5e5e2a83-e018-40ce-a0cf-e4b654657c83
+		summarizeBy: none
+		sourceColumn: Volume Tier
+
+		annotation SummarizationSetBy = User
+
+	column Tests
+		dataType: double
+		formatString: #,0
+		lineageTag: 8fdfd879-99b0-434d-826e-54fec71652ad
+		summarizeBy: none
+		sourceColumn: Tests
+
+		annotation SummarizationSetBy = User
+
+	column WAPE
+		dataType: double
+		formatString: 0%
+		lineageTag: 9ead6661-bb81-42cc-af2c-9e112d007157
+		summarizeBy: none
+		sourceColumn: WAPE
+
+		annotation SummarizationSetBy = User
+
+	column Bias
+		dataType: double
+		formatString: +0%;-0%;0%
+		lineageTag: 95f91994-2735-4016-b766-d634d22f40b2
+		summarizeBy: none
+		sourceColumn: Bias
+
+		annotation SummarizationSetBy = User
+
+	partition 'Forecast Accuracy' = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "forecast_accuracy.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"Horizon", type text}, {"Volume Tier", type text}, {"Tests", type number}, {"WAPE", type number}, {"Bias", type number}}, "en-US")
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

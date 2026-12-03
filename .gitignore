@@ -19,3 +19,10 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Power BI local caches
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+
+# Aggregated, non-client reference tables are published
+!powerbi/reference/*.csv

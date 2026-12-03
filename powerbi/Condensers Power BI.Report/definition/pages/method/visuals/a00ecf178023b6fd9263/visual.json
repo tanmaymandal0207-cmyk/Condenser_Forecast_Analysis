@@ -1,0 +1,346 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "a00ecf178023b6fd9263",
+  "position": {
+    "x": 16,
+    "y": 168,
+    "z": 1200,
+    "width": 720,
+    "height": 536,
+    "tabOrder": 1200
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Forecast method",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "color": "#141414",
+                      "fontWeight": "bold",
+                      "fontFamily": "Segoe UI Semibold"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "■  ",
+                    "textStyle": {
+                      "fontSize": "7pt",
+                      "color": "#F5C400",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Data: BigQuery condenser_pilot.sales_by_product_fy (24 Nov 2026) - 354 parts, Apr 2009 - Oct 2026, 337,777.5 pcs, all 75 code decisions applied.",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#3A3A37"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "■  ",
+                    "textStyle": {
+                      "fontSize": "7pt",
+                      "color": "#F5C400",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Families: 125 parts from the lifecycle workbook (49 ended families); 229 parts mapped by fitment to 86 more families. Years marked \"knowledge - verify\" need confirmation.",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#3A3A37"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "■  ",
+                    "textStyle": {
+                      "fontSize": "7pt",
+                      "color": "#F5C400",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Run-rate anchor = 50% x FY26-27 annualised (Apr-Oct / 0.69) + 25% FY25-26 + 25% FY24-25. The FY22-23 spike (open item A) is not in the anchor.",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#3A3A37"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "■  ",
+                    "textStyle": {
+                      "fontSize": "7pt",
+                      "color": "#F5C400",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Lifecycle clock: anchor x curve(model age + k) / curve(model age). Curve = median of 19 ended families, 3-yr smoothed, -15%/yr after age 19, launch ramp capped at x2/yr.",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#3A3A37"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "■  ",
+                    "textStyle": {
+                      "fontSize": "7pt",
+                      "color": "#F5C400",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Run-rate clock (held flat): evergreen nameplates in production since 2010 or earlier (Bolero, Scorpio, Eeco, Fortuner, mHawk), premium imports, CVs and machines.",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#3A3A37"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "■  ",
+                    "textStyle": {
+                      "fontSize": "7pt",
+                      "color": "#F5C400",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Family forecast split to parts by FY25-26 + FY26-27 YTD mix, then to months by condenser seasonality (median FY22-23 to FY25-26).",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#3A3A37"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "■  ",
+                    "textStyle": {
+                      "fontSize": "7pt",
+                      "color": "#F5C400",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Order plan: order month = need month - lead time (6 months, parameter LeadTimeMonths); quantities rounded up per part.",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#3A3A37"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "■  ",
+                    "textStyle": {
+                      "fontSize": "7pt",
+                      "color": "#F5C400",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Low/High band = backtest WAPE for the family volume tier (40-59%): a part-level planning band. Portfolio error was about 30-35%.",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#3A3A37"
+                    }
+                  }
+                ]
+              },
+              {
+                "textRuns": [
+                  {
+                    "value": "■  ",
+                    "textStyle": {
+                      "fontSize": "7pt",
+                      "color": "#F5C400",
+                      "fontWeight": "bold"
+                    }
+                  },
+                  {
+                    "value": "Open: stock on hand and open POs not in the model (buy qty = demand - stock - open POs); confirm \"knowledge - verify\" years and multi-fit codes; client items A, C, E, F.",
+                    "textStyle": {
+                      "fontSize": "9.5pt",
+                      "color": "#3A3A37"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FBFBF9'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E6E5E0'"
+                    }
+                  }
+                }
+              }
+            },
+            "radius": {
+              "expr": {
+                "Literal": {
+                  "Value": "18D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dropShadow": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "14D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
