@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.3.0/schema.json",
+  "position": {
+    "x": 0,
+    "y": 26,
+    "z": 300,
+    "width": 320,
+    "height": 58,
+    "tabOrder": 300
+  },
+  "objects": {
+    "general": [
+      {
+        "properties": {
+          "paragraphs": [
+            {
+              "textRuns": [
+                {
+                  "value": "Monthly Buy Plan",
+                  "textStyle": {
+                    "fontSize": "16pt",
+                    "color": "#141414",
+                    "fontWeight": "bold",
+                    "fontFamily": "Segoe UI Semibold"
+                  }
+                }
+              ]
+            },
+            {
+              "textRuns": [
+                {
+                  "value": "Demand by part and month, Nov 2026 - Mar 2029, with planning band. Net off stock on hand and open POs before ordering.",
+                  "textStyle": {
+                    "fontSize": "8pt",
+                    "color": "#8C8B86"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

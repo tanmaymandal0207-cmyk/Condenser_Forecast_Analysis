@@ -6,15 +6,17 @@
   <img alt="Excel" src="https://img.shields.io/badge/Excel-Power%20Query-217346?logo=microsoftexcel&logoColor=white">
   <img alt="BigQuery" src="https://img.shields.io/badge/BigQuery-SQL-4285F4?logo=googlebigquery&logoColor=white">
   <img alt="Python" src="https://img.shields.io/badge/Python-pandas-3776AB?logo=python&logoColor=white">
+  <img alt="Power BI" src="https://img.shields.io/badge/Power%20BI-DAX%20%C2%B7%20PBIP-F2C811?logo=powerbi&logoColor=black">
   <img alt="Period" src="https://img.shields.io/badge/history-Apr%202009%20%E2%80%93%20Oct%202026-0B2038">
   <img alt="Domain" src="https://img.shields.io/badge/domain-automotive%20aftermarket-0B2038">
-  <img alt="Status" src="https://img.shields.io/badge/status-data%20migrated%20%C2%B7%20awaiting%20client%20confirmation-1D6EF7">
+  <img alt="Status" src="https://img.shields.io/badge/status-forecast%20%26%20order%20plan%20delivered-1D6EF7">
 </p>
 
 <p align="center">
   <a href="#-business-question">Question</a> ·
   <a href="#-key-observations">Observations</a> ·
   <a href="#️-phase-2-forecasting-pilot-data-foundation">Pilot</a> ·
+  <a href="#-phase-2-forecast--order-plan">Forecast</a> ·
   <a href="#-methodology">Methodology</a> ·
   <a href="#️-data-limitations">Limitations</a> ·
   <a href="#-repository-structure">Structure</a> ·
@@ -37,7 +39,7 @@ The project now runs in two phases:
 | Phase | Question | Status |
 |---|---|---|
 | **1. Demand-gap study** | Why did PC-86207 fall from ~580 to ~40 units a year? | First draft, under validation |
-| **2. Forecasting pilot** | Can condenser demand be forecast from past trends and external factors? | Data foundation built (Apr 2009 – Oct 2026); forecasting next |
+| **2. Forecasting pilot** | Can condenser demand be forecast from past trends and external factors? | Forecast, Power BI dashboard and quarterly order plan delivered (2 Dec 2026); external factors later |
 
 Phase 2 was requested by the client after the first draft. It starts with condensers only; other parts follow in later stages.
 
@@ -87,22 +89,62 @@ flowchart LR
 | Result | Figure |
 |---|---|
 | Condenser history in one series | **Apr 2009 – Oct 2026** (17.5 years) |
-| Condenser pieces recorded | **338,096.5** |
+| Condenser pieces recorded | **337,777.5** (338,096.5 before the client's updated master list, 23 Nov 2026) |
 | Excel files reconciled to their own *Totals* row | **8 of 8**, exact |
 | Old challan codes resolved with the client | **47 of 47** (18 auto-matched, 16 moved to the current code, 2 kept as own parts, 11 excluded) |
+| New 2019–2026 codes matched to the updated master list | **166 of 170**; 75 code decisions in total, 98.4% of pieces on current codes |
 | Unmapped codes / double-counted parts after matching | **0 / 0** |
-| Open items sent to the client | **6** (A–F), see the [status report](deliverables/migration-status-report.md) |
+| Open items sent to the client | **6** (A–F), see the [status report](deliverables/migration-status-report.md); B closed, D partly answered |
 
 ```mermaid
 xychart-beta
     title "Condenser pieces by financial year (label = year FY starts in April)"
     x-axis ["09","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26*"]
     y-axis "Pieces" 0 --> 36000
-    bar [7483,12248,16053,20091,20673,19742,17984,17340,19374,17481,20188,16362,18193,34783,24100,24779,16281,14942]
+    bar [7483,12248,16053,20091,20673,19742,17984,17340,19324,17430,20078,16362,18179,34772,24093,24771,16270,14884]
 ```
 <sub>FY 2009–10 to 2018–19 from the challan register; FY 2019–20 onwards from the yearly Excel files. *FY 2026–27 is Apr–Oct only. FY 2022–23 is open item A.</sub>
 
 Design and rules: [data model](docs/data-model.md) · SQL: [`sql/`](sql/) · Excel loader: [`pipeline/`](pipeline/).
+
+## 📈 Phase 2: Forecast & Order Plan
+
+The client's purchasing team waits about **6 months** between placing an order and receiving stock, so the forecast is delivered as a **quarterly order plan by part**: how much of each code to order, and in which quarter, to meet forecast sales.
+
+**Method:** recent run-rate per car family × a lifecycle curve by car age (demand starts ~3 years after a car's launch, peaks ~year 9, fades after ~year 14), split to parts by recent mix, spread by condenser seasonality, then shifted back by the lead time. Details, worked example and backtest: [forecast method](docs/forecast-method.md).
+
+```mermaid
+flowchart LR
+    S["Sales by part & FY<br/>337,777.5 pcs"] --> F["Car families<br/>135"]
+    L["Lifecycle study<br/>19 ended families"] --> C["Lifecycle curve<br/>by model age"]
+    F --> A["Run-rate anchor"]
+    A --> X["× curve step"]
+    C --> X
+    X --> P["Split to parts<br/>× seasonality"]
+    P --> O["Order month =<br/>need month − 6"]
+    O --> D["Power BI dashboard<br/>+ Excel order plan"]
+```
+
+| Result | Figure |
+|---|---|
+| FY 2025–26 actual | 16,270 pcs |
+| FY 2026–27 outlook (Apr–Oct actual + forecast) | 21,337 pcs (Apr–Oct running ~35% above last year) |
+| FY 2027–28 / 2028–29 forecast (base) | 18,326 / 15,607 pcs |
+| **Order to place by 31 Dec 2026** (arrives for the Apr–Jun 2027 peak) | **8,333 pcs base · 12,138 with safety**, across 291 parts |
+| Largest single line | PC-86539 (Swift gen2 / Ertiga): 714 base, 999 with safety |
+| Demand inside the lead time (Nov 2026 – Mar 2027) | 6,453 pcs, to come from stock on hand and open POs |
+| Backtest error (1 year ahead, by family) | 40% for 1,000+ pcs families, up to 59% for < 100 pcs; tends to forecast low |
+
+```mermaid
+xychart-beta
+    title "Condenser pieces: actual (FY 09 – 25) and forecast outlook (FY 26 – 28)"
+    x-axis ["09","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25","26","27","28"]
+    y-axis "Pieces" 0 --> 36000
+    bar [7483,12248,16053,20091,20673,19742,17984,17340,19324,17430,20078,16362,18179,34772,24093,24771,16270,21337,18326,15607]
+```
+<sub>FY 2026–27 = Apr–Oct actual + Nov–Mar forecast; FY 2027–28 and 2028–29 are base forecasts. The fall comes from large families whose cars ended production years ago (Swift gen2 / Ertiga, Wagon R 2010, i20, Etios, Beat) moving into run-down.</sub>
+
+**Delivered to the client (2 Dec 2026):** a six-page Power BI dashboard (Overview · Order plan · Part explorer · Buy plan · Lifecycle · Method) with a phone layout, its PDF export, and an Excel order plan with input columns for stock on hand and open POs. Dashboard guide: [docs/dashboard.md](docs/dashboard.md) · scripts: [`forecast/`](forecast/) · report and model as text: [`powerbi/`](powerbi/).
 
 ## 🧭 Methodology
 
@@ -116,13 +158,14 @@ Design and rules: [data model](docs/data-model.md) · SQL: [`sql/`](sql/) · Exc
 
 Terms are defined in the [glossary](docs/glossary.md).
 
-**Tools:** Excel · Power Query · XLOOKUP and fuzzy matching · pivot aggregation · cohort analysis · aftermarket desk research · Google BigQuery (SQL views, star schema) · Python (pandas) for loading and reconciling the yearly Excel files.
+**Tools:** Excel · Power Query · XLOOKUP and fuzzy matching · pivot aggregation · cohort analysis · aftermarket desk research · Google BigQuery (SQL views, star schema) · Python (pandas) for loading, reconciling and forecasting · Power BI (DAX, TMDL / PBIR project files, phone layout) · openpyxl for the client order plan.
 
 ## ⚠️ Data Limitations
 
 - Challan history covers **Apr 2009 – May 2019**; the yearly Excel files cover **Apr 2019 – Oct 2026** but hold only part code, name and monthly pieces (no customer, distributor or price).
 - Apr–May 2019 exist in both sources and disagree (open item C); the Excel files are used from Apr 2019.
-- 170 condenser codes in the 2019–2026 files (37,883 pcs, ~22% of that period) are not yet in the client's master list (open item B). Figures for those codes are **provisional**.
+- The 170 condenser codes in the 2019–2026 files missing from the first master list were resolved against the client's updated master list (166 matched, the rest decided by the client); item B is closed.
+- The forecast is **gross demand**: stock on hand and open purchase orders are not yet in the model. Launch years for 74 car families are estimates awaiting client confirmation.
 - FY 2022–23 (34,783 pcs) is ~1.4× the years either side and is unconfirmed (open item A).
 - Multi-application codes must not be read as single-model demand.
 - Code succession and supplier substitution remain **hypotheses** until supported by transaction-level evidence.
@@ -141,9 +184,13 @@ Condenser_Forecast_Analysis/
 ├── docs/
 │   ├── glossary.md                 challan, fitment, PC- codes and other terms
 │   ├── data-requirements.md        data request list for the validation steps
-│   └── data-model.md               Phase 2 star schema, grain and source cut-over rules
+│   ├── data-model.md               Phase 2 star schema, grain and source cut-over rules
+│   ├── forecast-method.md          lifecycle curve, forecast steps, worked example, backtest
+│   └── dashboard.md                Power BI pages, order logic, model, client hand-over
 ├── sql/                            BigQuery: load checks, code decisions, condenser series
 ├── pipeline/                       Python loader for the yearly Excel files
+├── forecast/                       forecast build, Power BI generators, Excel order plan
+├── powerbi/                        dashboard as a .pbip project (report + model, no data)
 ├── research/
 │   ├── README.md
 │   └── 01-first-draft.md           original working draft, kept unchanged for traceability
@@ -158,7 +205,7 @@ Source challans, distributor-level transactions and price lists are **not** publ
 
 ## 🚦 Status & Next Steps
 
-**Phase 1:** first draft, under validation. **Phase 2:** condenser data migrated and checked; waiting on the client's answers to open items A–F.
+**Phase 1:** first draft, under validation. **Phase 2:** forecast, dashboard and quarterly order plan delivered on 2 Dec 2026; waiting on the client's stock and open-PO data to turn gross demand into net order quantities.
 
 The data needed for each step below, and the checks it must pass, is listed in [data requirements](docs/data-requirements.md).
 
@@ -166,8 +213,11 @@ The data needed for each step below, and the checks it must pass, is listed in [
 |---|---|---|---|
 | 1 | Load 2019–2026 Excel files and the challan register into one database | 2 | ✅ Done |
 | 2 | Resolve old challan codes against the master list | 2 | ✅ Done (47 of 47) |
-| 3 | Confirm 170 new 2019–2026 codes, the FY 2022–23 spike and the Apr–May 2019 overlap | 2 | ⏳ With client |
-| 4 | Quarterly forecast: trend, seasonality, baseline | 2 | Next |
+| 3 | Confirm 170 new 2019–2026 codes, the FY 2022–23 spike and the Apr–May 2019 overlap | 2 | ✅ Codes done · ⏳ spike and overlap with client |
+| 4 | Quarterly forecast: lifecycle curve, seasonality, baseline | 2 | ✅ Done |
+| 4a | Power BI dashboard + Excel order plan (6-month lead time) | 2 | ✅ Delivered 2 Dec 2026 |
+| 4b | Add stock on hand and open POs for net order quantities | 2 | ⏳ With client |
+| 4c | Confirm launch years for 74 car families; strengthen the curve tail with pre-2009 families | 2 | Open |
 | 5 | Add external factors: raw materials, crude oil, sea freight, car sales | 2 | Later |
 | 6 | Classify PC-86539 (and other multi-fitment codes) by vehicle application | 1 | Open |
 | 7 | Test supplier substitution at distributor level using full purchase history | 1 | Open |

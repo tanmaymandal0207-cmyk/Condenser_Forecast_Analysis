@@ -1,0 +1,297 @@
+/// All report measures.
+table 'Key Measures'
+	lineageTag: 1d7cc7cc-29ef-40f1-80a9-d878e0ef0269
+
+	/// Actual pieces sold
+	measure 'Actual Pcs' = SUM ( 'Sales FY'[Pcs] )
+		formatString: #,0
+		displayFolder: 1 Actuals
+		lineageTag: 302788ea-bbdc-44c8-b6db-a480504db0aa
+
+	/// Base forecast pieces
+	measure 'Forecast Pcs' = SUM ( Forecast[Base] )
+		formatString: #,0
+		displayFolder: 2 Forecast
+		lineageTag: 766861cf-29ad-4d35-9a27-573ee0b99ada
+
+	/// Low end of planning band
+	measure 'Forecast Low' = SUM ( Forecast[Low] )
+		formatString: #,0
+		displayFolder: 2 Forecast
+		lineageTag: cea246bd-9848-45c9-9556-e079eac996fc
+
+	/// High end of planning band
+	measure 'Forecast High' = SUM ( Forecast[High] )
+		formatString: #,0
+		displayFolder: 2 Forecast
+		lineageTag: c1301d88-c1e1-4294-a611-19f725317b70
+
+	/// Actual where known plus base forecast (FY26-27 = Apr-Oct actual + Nov-Mar forecast)
+	measure 'Actual + Forecast' = [Actual Pcs] + [Forecast Pcs]
+		formatString: #,0
+		displayFolder: 2 Forecast
+		lineageTag: 2ff812ae-5105-44ad-9a73-9f5d9201d7aa
+
+	measure 'Plan Low' = [Actual Pcs] + [Forecast Low]
+		formatString: #,0
+		displayFolder: 2 Forecast
+		lineageTag: ba9b90c4-76c9-436d-9ba6-1a7b5d633a22
+
+	measure 'Plan High' = [Actual Pcs] + [Forecast High]
+		formatString: #,0
+		displayFolder: 2 Forecast
+		lineageTag: c2a20117-08f7-420d-80dd-336ab1e4ec98
+
+	measure 'FY25-26 Actual' = CALCULATE ( [Actual Pcs], REMOVEFILTERS ( FY ), REMOVEFILTERS ( Month ), FY[FY Start] = 2025 )
+		formatString: #,0
+		displayFolder: 3 KPIs
+		lineageTag: 91471334-b534-4f82-a819-e63b8b618efc
+
+	/// FY26-27 year to date (Apr-Oct 2026)
+	measure 'FY26-27 Apr-Oct Actual' = CALCULATE ( [Actual Pcs], REMOVEFILTERS ( FY ), REMOVEFILTERS ( Month ), FY[FY Start] = 2026 )
+		formatString: #,0
+		displayFolder: 3 KPIs
+		lineageTag: 2e45b8bb-1e4f-440f-8827-971697051393
+
+	/// Remaining FY26-27 demand, Nov 2026 - Mar 2027
+	measure 'FY26-27 Nov-Mar Forecast' = CALCULATE ( [Forecast Pcs], REMOVEFILTERS ( FY ), REMOVEFILTERS ( Month ), FY[FY Start] = 2026 )
+		formatString: #,0
+		displayFolder: 3 KPIs
+		lineageTag: 97ee0499-212b-4359-bac8-19bdbdc2fece
+
+	/// Full-year FY26-27 = YTD actual + Nov-Mar forecast
+	measure 'FY26-27 Outlook' = [FY26-27 Apr-Oct Actual] + [FY26-27 Nov-Mar Forecast]
+		formatString: #,0
+		displayFolder: 3 KPIs
+		lineageTag: 89f0a069-ea99-4757-8096-a0561e7bb77c
+
+	measure 'FY27-28 Forecast' = CALCULATE ( [Forecast Pcs], REMOVEFILTERS ( FY ), REMOVEFILTERS ( Month ), FY[FY Start] = 2027 )
+		formatString: #,0
+		displayFolder: 3 KPIs
+		lineageTag: 25cb1eb0-e66b-442a-8ff6-7d713f5a779e
+
+	measure 'FY27-28 Low' = CALCULATE ( [Forecast Low], REMOVEFILTERS ( FY ), REMOVEFILTERS ( Month ), FY[FY Start] = 2027 )
+		formatString: #,0
+		displayFolder: 3 KPIs
+		lineageTag: 9b58ef13-65b1-4284-8d0f-645a9330cd38
+
+	measure 'FY27-28 High' = CALCULATE ( [Forecast High], REMOVEFILTERS ( FY ), REMOVEFILTERS ( Month ), FY[FY Start] = 2027 )
+		formatString: #,0
+		displayFolder: 3 KPIs
+		lineageTag: b1331a95-eac5-4b98-b411-a413383182e6
+
+	measure 'FY28-29 Forecast' = CALCULATE ( [Forecast Pcs], REMOVEFILTERS ( FY ), REMOVEFILTERS ( Month ), FY[FY Start] = 2028 )
+		formatString: #,0
+		displayFolder: 3 KPIs
+		lineageTag: 224327a2-6ac7-4b3b-84e9-2d14095ba171
+
+	measure 'FY26-27 vs FY25-26' = DIVIDE ( [FY26-27 Outlook], [FY25-26 Actual] ) - 1
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 KPIs
+		lineageTag: cd96e0e2-ac22-46cf-ae85-588e01b5af37
+
+	measure 'FY27-28 vs FY26-27' = DIVIDE ( [FY27-28 Forecast], [FY26-27 Outlook] ) - 1
+		formatString: +0.0%;-0.0%;0.0%
+		displayFolder: 3 KPIs
+		lineageTag: 740062ba-195b-487d-ace6-20b47330544c
+
+	/// Base demand Feb-Jun 2027 (peak AC season)
+	measure 'Peak Season 2027 Base' = CALCULATE ( [Forecast Pcs], REMOVEFILTERS ( FY ), REMOVEFILTERS ( Month ), Month[Month] >= DATE ( 2027, 2, 1 ), Month[Month] <= DATE ( 2027, 6, 30 ) )
+		formatString: #,0
+		displayFolder: 4 Buy plan
+		lineageTag: 3b46cf7d-a2fe-4f09-a5c5-7931c5de2231
+
+	/// High-band demand Feb-Jun 2027: safe buy level for A items
+	measure 'Peak Season 2027 High' = CALCULATE ( [Forecast High], REMOVEFILTERS ( FY ), REMOVEFILTERS ( Month ), Month[Month] >= DATE ( 2027, 2, 1 ), Month[Month] <= DATE ( 2027, 6, 30 ) )
+		formatString: #,0
+		displayFolder: 4 Buy plan
+		lineageTag: 94879f01-b3de-4833-b1bf-cd73d6b54d9b
+
+	/// Nov 2026 - Oct 2027
+	measure 'Next 12 Months Base' = CALCULATE ( [Forecast Pcs], REMOVEFILTERS ( FY ), REMOVEFILTERS ( Month ), Month[Month] >= DATE ( 2026, 11, 1 ), Month[Month] <= DATE ( 2027, 10, 31 ) )
+		formatString: #,0
+		displayFolder: 4 Buy plan
+		lineageTag: 29d076c7-3827-4bb3-b8ea-f24a82b3aa40
+
+	measure 'Next 12 Months High' = CALCULATE ( [Forecast High], REMOVEFILTERS ( FY ), REMOVEFILTERS ( Month ), Month[Month] >= DATE ( 2026, 11, 1 ), Month[Month] <= DATE ( 2027, 10, 31 ) )
+		formatString: #,0
+		displayFolder: 4 Buy plan
+		lineageTag: b59db0c5-92f8-429d-a40b-f94a3166beda
+
+	/// Parts with any forecast demand
+	measure 'Parts With Demand' = CALCULATE ( DISTINCTCOUNT ( Forecast[Part No] ), REMOVEFILTERS ( FY ), REMOVEFILTERS ( Month ) )
+		formatString: #,0
+		displayFolder: 4 Buy plan
+		lineageTag: f72f2916-1983-44bf-b6bf-73eed6eebe47
+
+	measure 'Families With Demand' = COUNTROWS ( FILTER ( VALUES ( Family[Family] ), [FY27-28 Forecast] > 0 ) )
+		formatString: #,0
+		displayFolder: 4 Buy plan
+		lineageTag: 324b2923-009b-41d8-b8f4-cb9beb408fb9
+
+	/// FY27-28 forecast, only for the 10 largest families in the current selection
+	measure 'FY27-28 Top 10 Families' = IF ( ISINSCOPE ( Family[Family] ), IF ( RANKX ( ALLSELECTED ( Family[Family] ), [FY27-28 Forecast], , DESC ) <= 10, [FY27-28 Forecast] ) )
+		formatString: #,0
+		displayFolder: 3 KPIs
+		lineageTag: 96078e4e-d44f-4111-b96a-bc30a2fac1fb
+
+	measure 'FY27-28 Share' = DIVIDE ( [FY27-28 Forecast], CALCULATE ( [FY27-28 Forecast], REMOVEFILTERS ( Part ), REMOVEFILTERS ( Family ) ) )
+		formatString: 0.0%
+		displayFolder: 3 KPIs
+		lineageTag: ca7f3d6d-7e85-4daf-8b9a-dc8c03809f3a
+
+	/// Family-level change, blank when FY26-27 has no volume
+	measure 'Family Change FY27-28' = IF ( HASONEVALUE ( Family[Family] ) && [FY26-27 Outlook] > 0, [FY27-28 vs FY26-27] )
+		formatString: +0%;-0%;0%
+		displayFolder: 3 KPIs
+		lineageTag: c9ac77f8-1f2a-4b6e-9fd7-0a2a45a26bd7
+
+	/// Shows the source only where launch/end years still need confirmation
+	measure 'Years To Confirm' = VAR s = SELECTEDVALUE ( Family[Years Source] ) RETURN IF ( CONTAINSSTRING ( s, "verify" ) || CONTAINSSTRING ( s, "to confirm" ), s )
+		displayFolder: 6 Checks
+		lineageTag: 7d3d3986-1597-4495-ba5c-110f408eb923
+
+	/// Avg FY23-24 to FY25-26 as % of family peak year
+	measure '% of Peak Now (Family)' = IF ( HASONEVALUE ( Family[Family] ), DIVIDE ( DIVIDE ( CALCULATE ( [Actual Pcs], REMOVEFILTERS ( FY ), REMOVEFILTERS ( Month ), FY[FY Start] IN { 2023, 2024, 2025 } ), 3 ), MAX ( Family[Peak Pcs] ) ) )
+		formatString: 0%
+		displayFolder: 5 Lifecycle
+		lineageTag: b70518c0-1530-4fd5-a7cc-47d2681e2a47
+
+	measure 'Curve Median Index' = SUM ( 'Lifecycle Curve'[Median Index] )
+		formatString: #,0
+		displayFolder: 5 Lifecycle
+		lineageTag: 6193cc06-9f1f-4656-a0d9-eda1044b3dbc
+
+	/// Index used by the forecast (3-yr centred average)
+	measure 'Curve Smoothed Index' = SUM ( 'Lifecycle Curve'[Smoothed Index] )
+		formatString: #,0
+		displayFolder: 5 Lifecycle
+		lineageTag: 30c5fa52-1765-4b19-8ce9-bc0bdfe5a387
+
+	measure 'Season Share' = SUM ( Seasonality[Share] )
+		formatString: 0.0%
+		displayFolder: 5 Lifecycle
+		lineageTag: 419919a0-0934-4b1f-a940-b71be9d04af0
+
+	/// Must equal 337,777.5 (BigQuery condenser_pilot total)
+	measure 'Lifetime Pcs Check' = CALCULATE ( [Actual Pcs], REMOVEFILTERS () )
+		formatString: #,0.0
+		displayFolder: 6 Checks
+		lineageTag: 2f4f6c4f-c073-45f7-b2c7-ae06901fef84
+
+	measure 'Reconciliation Status' = IF ( ABS ( [Lifetime Pcs Check] - 337777.5 ) < 0.01, "Ties to BigQuery: 337,777.5 pcs", "CHECK: total does not tie to 337,777.5" )
+		displayFolder: 6 Checks
+		lineageTag: 95e1afcb-05a1-4e61-a908-481b1897516c
+
+	measure 'Parts In Model' = CALCULATE ( COUNTROWS ( Part ), REMOVEFILTERS () )
+		formatString: #,0
+		displayFolder: 6 Checks
+		lineageTag: 8c5495c1-1a2e-4426-bfa8-154b8eb24026
+
+	measure 'Families In Model' = CALCULATE ( COUNTROWS ( Family ), REMOVEFILTERS () )
+		formatString: #,0
+		displayFolder: 6 Checks
+		lineageTag: 096e4be4-e314-4c2f-838b-030bdada142c
+
+	measure 'Avg WAPE' = AVERAGE ( 'Forecast Accuracy'[WAPE] )
+		formatString: 0%
+		displayFolder: 6 Checks
+		lineageTag: d3d2d3ab-da9c-4f7d-8dc2-12bf161ecd9c
+
+	measure 'Avg Bias' = AVERAGE ( 'Forecast Accuracy'[Bias] )
+		formatString: +0%;-0%;0%
+		displayFolder: 6 Checks
+		lineageTag: 6d873233-fba1-4fd6-8d1b-03440a8d41d6
+
+	/// Pieces to order in the period (order month = need month - lead time), base forecast
+	measure 'Order Qty Base' = CALCULATE ( [Forecast Pcs], USERELATIONSHIP ( Forecast[Order Month], Month[Month] ) )
+		formatString: #,0
+		displayFolder: 7 Order plan
+		lineageTag: 098023e2-e53c-439f-9122-56a510fa34c1
+
+	/// Pieces to order, high band (safety)
+	measure 'Order Qty Safe' = CALCULATE ( [Forecast High], USERELATIONSHIP ( Forecast[Order Month], Month[Month] ) )
+		formatString: #,0
+		displayFolder: 7 Order plan
+		lineageTag: 56e2ca91-1051-4707-9f83-df8ae7b6f194
+
+	/// Base order qty rounded up to whole pieces per part
+	measure 'Order Qty' = SUMX ( VALUES ( Part[Part No] ), ROUNDUP ( [Order Qty Base], 0 ) )
+		formatString: #,0
+		displayFolder: 7 Order plan
+		lineageTag: 694e447e-3e43-4efc-ace9-73da5b56d1b2
+
+	/// High-band order qty rounded up per part
+	measure 'Order Qty With Safety' = SUMX ( VALUES ( Part[Part No] ), ROUNDUP ( [Order Qty Safe], 0 ) )
+		formatString: #,0
+		displayFolder: 7 Order plan
+		lineageTag: e610df12-902f-40b6-a60a-b9bd5174a99d
+
+	/// Order qty for this quarter onwards (past-due quarters blank)
+	measure 'Order Qty Open' = CALCULATE ( [Order Qty], Forecast[Order Status] <> "1 Past due - should already be on order" )
+		formatString: #,0
+		displayFolder: 7 Order plan
+		lineageTag: ac39819b-ec97-4f3e-88f2-55ba833c75b6
+
+	/// Place this quarter: stock arrives two quarters later
+	measure 'Order Now' = CALCULATE ( [Order Qty], REMOVEFILTERS ( FY ), REMOVEFILTERS ( Month ), Forecast[Order Status] = "2 Place now (this quarter)" )
+		formatString: #,0
+		displayFolder: 7 Order plan
+		lineageTag: f7d8cdac-3366-439c-9463-00a45ed59912
+
+	measure 'Order Now With Safety' = CALCULATE ( [Order Qty With Safety], REMOVEFILTERS ( FY ), REMOVEFILTERS ( Month ), Forecast[Order Status] = "2 Place now (this quarter)" )
+		formatString: #,0
+		displayFolder: 7 Order plan
+		lineageTag: a1424083-fbc0-42ef-852b-d2eb6fd5e87d
+
+	measure 'Order Next Quarter' = CALCULATE ( [Order Qty], REMOVEFILTERS ( FY ), REMOVEFILTERS ( Month ), Forecast[Order Status] = "3 Next quarter" )
+		formatString: #,0
+		displayFolder: 7 Order plan
+		lineageTag: 63236c26-e98b-4413-a518-12ec2d711c34
+
+	/// Demand too close to order now: must come from stock on hand or orders already placed
+	measure 'Past Due Demand' = CALCULATE ( [Forecast Pcs], REMOVEFILTERS ( FY ), REMOVEFILTERS ( Month ), Forecast[Order Status] = "1 Past due - should already be on order" )
+		formatString: #,0
+		displayFolder: 7 Order plan
+		lineageTag: 5aae25ef-e542-4b80-833f-66782b4fce38
+
+	/// Forecast demand by the month it is needed
+	measure 'Needed In Period' = [Forecast Pcs]
+		formatString: #,0
+		displayFolder: 7 Order plan
+		lineageTag: 5d7e1887-f27c-4204-82cd-5b6ce38fe3cb
+
+	/// All actual pieces 2009-26 for the current selection
+	measure 'Lifetime Actual' = CALCULATE ( [Actual Pcs], REMOVEFILTERS ( FY ) )
+		formatString: #,0
+		displayFolder: 1 Actuals
+		lineageTag: de82249b-b859-4d1e-a6a9-010a85463637
+
+	/// Header line for the Part explorer page
+	measure 'Selected Part Info' = VAR p = SELECTEDVALUE ( Part[Part No] ) VAR f = SELECTEDVALUE ( Part[Family] ) RETURN IF ( ISBLANK ( p ), "All parts - pick one part to see its story", p & "  ·  " & SELECTEDVALUE ( Part[Part Name] ) & "  ·  " & f & "  ·  ABC " & SELECTEDVALUE ( Part[ABC] ) & "  ·  " & LOOKUPVALUE ( Family[Stage], Family[Family], f ) )
+		displayFolder: 6 Checks
+		lineageTag: 8c8cdcf8-8984-4e54-a9f5-c57147ba7d1d
+
+	measure 'Data As Of' = "Actuals Apr 2009 - Oct 2026  |  Forecast Nov 2026 - Mar 2029  |  Built 29 Nov 2026"
+		displayFolder: 6 Checks
+		lineageTag: 84342dee-2a8f-45a3-9ff7-2a8fdd8b3766
+
+	column Hide
+		dataType: string
+		isHidden
+		lineageTag: 48bbd337-d046-49b9-a491-bfdd335d4c3a
+		summarizeBy: none
+		sourceColumn: Hide
+
+		annotation SummarizationSetBy = User
+
+	partition 'Key Measures' = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Hide = text], {})
+				in
+				    Source
+
+	annotation PBI_ResultType = Table
+
