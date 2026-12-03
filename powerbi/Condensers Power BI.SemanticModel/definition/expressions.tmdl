@@ -1,0 +1,12 @@
+/// Folder holding the CSVs built from BigQuery + forecast script. Change here if the folder moves.
+expression DataFolder = "C:\path\to\condenser-forecast\data\" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 2b85570b-bc01-4b12-820b-8a9c3bb29db2
+
+	annotation PBI_ResultType = Text
+
+/// Supplier lead time in months (order placed -> stock received). Change and refresh to replan.
+expression LeadTimeMonths = 6 meta [IsParameterQuery = true, Type = "Number", IsParameterQueryRequired = true]
+	lineageTag: 773ecd45-4208-479b-b245-c82adf12c580
+
+	annotation PBI_ResultType = Number
+

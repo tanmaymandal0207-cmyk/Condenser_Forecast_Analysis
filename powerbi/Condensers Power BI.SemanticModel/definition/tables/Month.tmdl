@@ -1,0 +1,108 @@
+/// Month calendar Apr 2009 - Mar 2029.
+table Month
+	lineageTag: 51d98398-f96c-438b-bd07-ab3fd6ed663d
+
+	column Month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 56efbd33-5f12-45c9-8888-dc8b70751bb1
+		summarizeBy: none
+		sourceColumn: Month
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'FY Start'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 1e29d139-1465-468e-b3d2-1d82c1575385
+		summarizeBy: none
+		sourceColumn: FY Start
+
+		annotation SummarizationSetBy = User
+
+	column 'FY Month No'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: e005d3a1-2585-4cf1-9123-42b3b249c8da
+		summarizeBy: none
+		sourceColumn: FY Month No
+
+		annotation SummarizationSetBy = User
+
+	column 'Month Label'
+		dataType: string
+		lineageTag: 61df3686-ea34-4078-841d-f907016cc911
+		summarizeBy: none
+		sourceColumn: Month Label
+		sortByColumn: Month
+
+		annotation SummarizationSetBy = User
+
+	column Season
+		dataType: string
+		lineageTag: dfb1490e-183c-47d6-bd43-bc2e82cf4959
+		summarizeBy: none
+		sourceColumn: Season
+
+		annotation SummarizationSetBy = User
+
+	column 'FY Quarter'
+		dataType: string
+		lineageTag: 2c72db0c-7ad6-4958-959f-27a828a440fe
+		summarizeBy: none
+		sourceColumn: FY Quarter
+
+		annotation SummarizationSetBy = User
+
+	column 'Quarter Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: b24738f7-6a59-42a5-b76d-078570587382
+		summarizeBy: none
+		sourceColumn: Quarter Key
+
+		annotation SummarizationSetBy = User
+
+	column Quarter
+		dataType: string
+		lineageTag: c7fb02a5-cefe-4292-b997-c9bee16be5e3
+		summarizeBy: none
+		sourceColumn: Quarter
+		sortByColumn: 'Quarter Key'
+
+		annotation SummarizationSetBy = User
+
+	column 'Quarter Period'
+		dataType: string
+		lineageTag: 72ed0aca-fe30-4cc7-bdbd-ef51cea5cd3c
+		summarizeBy: none
+		sourceColumn: Quarter Period
+		sortByColumn: 'Quarter Key'
+
+		annotation SummarizationSetBy = User
+
+	partition Month = m
+		mode: import
+		source =
+				let
+				    Dates = List.Transform({0..239}, each Date.AddMonths(#date(2009, 4, 1), _)),
+				    Source = Table.FromList(Dates, Splitter.SplitByNothing(), {"Month"}),
+				    Typed = Table.TransformColumnTypes(Source, {{"Month", type date}}),
+				    FYStart = Table.AddColumn(Typed, "FY Start", each if Date.Month([Month]) >= 4 then Date.Year([Month]) else Date.Year([Month]) - 1, Int64.Type),
+				    FYMonth = Table.AddColumn(FYStart, "FY Month No", each Number.Mod(Date.Month([Month]) + 8, 12) + 1, Int64.Type),
+				    Label = Table.AddColumn(FYMonth, "Month Label", each Date.ToText([Month], "MMM-yy", "en-US"), type text),
+				    Season = Table.AddColumn(Label, "Season", each if List.Contains({2, 3, 4, 5, 6}, Date.Month([Month])) then "Peak (Feb-Jun)" else "Off-season", type text),
+				    QNo = Table.AddColumn(Season, "FY Quarter", each "Q" & Text.From(Number.IntegerDivide([FY Month No] - 1, 3) + 1), type text),
+				    QKey = Table.AddColumn(QNo, "Quarter Key", each [FY Start] * 10 + Number.IntegerDivide([FY Month No] - 1, 3) + 1, Int64.Type),
+				    QLabel = Table.AddColumn(QKey, "Quarter", each [FY Quarter] & " FY" & Text.End(Text.From([FY Start]), 2) & "-" & Text.End(Text.From([FY Start] + 1), 2), type text),
+				    QPeriod = Table.AddColumn(QLabel, "Quarter Period", each Date.ToText(Date.StartOfQuarter([Month]), "MMM", "en-US") & "-" & Date.ToText(Date.EndOfQuarter([Month]), "MMM yy", "en-US"), type text)
+				in
+				    QPeriod
+
+	annotation PBI_ResultType = Table
+

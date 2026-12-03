@@ -1,5 +1,20 @@
 # Changelog
 
+## 3 Dec 2026 — Phase 3: forecast & Power BI dashboard
+
+### Added
+- `powerbi/`: the Power BI project (PBIP) delivered to the client: 6 report pages (Overview, Order plan, Part explorer, Buy plan, Lifecycle, Method), TMDL semantic model (star schema, 50 DAX measures, `DataFolder` and `LeadTimeMonths` parameters) and the Python scripts that build the forecast and generate the model and report.
+- `powerbi/reference/`: aggregated lifecycle curve, monthly seasonality and backtest accuracy.
+- `docs/forecast-method.md`: inputs, run-rate × lifecycle method, backtest (WAPE and bias by volume tier), order-status rules and base-case results.
+- README: Phase 3 section with the forecast flow and results; Power BI badge; Sewing Floor Dashboard in Related Projects.
+
+### Changed
+- README: three-phase overview, status badge, repository tree, tools line and status table.
+- `.gitignore`: excludes Power BI local caches (`.pbi/cache.abf`, `localSettings.json`); allows the aggregated CSVs in `powerbi/reference/`.
+
+### Data handling
+- Part codes anonymised to `PC-` / `PCP-`; client and brand names removed from report text and theme name; local paths replaced with placeholders. Part-level sales and forecast CSVs are not published, so the model opens without data.
+
 ## 21 Nov 2026 — README cross-links
 
 ### Added

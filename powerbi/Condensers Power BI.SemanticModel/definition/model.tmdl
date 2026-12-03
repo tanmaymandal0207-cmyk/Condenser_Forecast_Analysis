@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DataFolder", "LeadTimeMonths", "Key Measures", "Forecast", "Sales FY", "Part", "Family", "FY", "Month", "Lifecycle Curve", "Seasonality", "Forecast Accuracy"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table 'Key Measures'
+ref table Forecast
+ref table 'Sales FY'
+ref table Part
+ref table Family
+ref table FY
+ref table Month
+ref table 'Lifecycle Curve'
+ref table Seasonality
+ref table 'Forecast Accuracy'
+
+ref cultureInfo en-US
+

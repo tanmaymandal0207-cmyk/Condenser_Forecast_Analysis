@@ -1,0 +1,122 @@
+/// One row per condenser part number (354). Family Mix = share of the family in FY25-26 + FY26-27 YTD, used to split the family forecast.
+table Part
+	lineageTag: faffe6a6-5493-457a-9ef0-46f23342302d
+
+	column 'Part No'
+		dataType: string
+		lineageTag: 01a0dfb9-30fb-42e6-9370-07341fb93b2c
+		summarizeBy: none
+		sourceColumn: Part No
+
+		annotation SummarizationSetBy = User
+
+	column 'Part Name'
+		dataType: string
+		lineageTag: d9f5ccf2-ca49-47e8-8b16-7cd4231f39d6
+		summarizeBy: none
+		sourceColumn: Part Name
+
+		annotation SummarizationSetBy = User
+
+	column Grade
+		dataType: string
+		lineageTag: b6b2a825-d284-4116-a649-49bcb4df85bd
+		summarizeBy: none
+		sourceColumn: Grade
+
+		annotation SummarizationSetBy = User
+
+	column 'Catalogue Status'
+		dataType: string
+		lineageTag: d6e88829-f8db-4329-89ad-73aa8f6925d7
+		summarizeBy: none
+		sourceColumn: Catalogue Status
+
+		annotation SummarizationSetBy = User
+
+	column Fits
+		dataType: string
+		lineageTag: 326666a5-0e13-4541-b96c-f4a611cd73d3
+		summarizeBy: none
+		sourceColumn: Fits
+
+		annotation SummarizationSetBy = User
+
+	column Family
+		dataType: string
+		lineageTag: 9ecb74c9-832e-48f2-9b41-0589cde090f7
+		summarizeBy: none
+		sourceColumn: Family
+
+		annotation SummarizationSetBy = User
+
+	column 'First Sale'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 56c02f4b-3c42-4cca-8962-af6f852dc05b
+		summarizeBy: none
+		sourceColumn: First Sale
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Last Sale'
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: 1d68162d-d494-4bc3-80a3-244e0b5b7847
+		summarizeBy: none
+		sourceColumn: Last Sale
+
+		annotation SummarizationSetBy = User
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Lifetime Pcs'
+		dataType: double
+		formatString: #,0
+		lineageTag: 70fc94d3-6546-452c-bbca-4812a391a870
+		summarizeBy: sum
+		sourceColumn: Lifetime Pcs
+
+		annotation SummarizationSetBy = User
+
+	column 'Family Mix'
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 602cca66-ff22-46c0-ad92-322528235d05
+		summarizeBy: none
+		sourceColumn: Family Mix
+
+		annotation SummarizationSetBy = User
+
+	column ABC
+		dataType: string
+		lineageTag: 5136f569-b4ae-40dd-8ae0-16a555123f87
+		summarizeBy: none
+		sourceColumn: ABC
+
+		annotation SummarizationSetBy = User
+
+	column 'Part Label'
+		dataType: string
+		lineageTag: bd9118e6-7308-46a2-9a3a-ffc29c0da522
+		summarizeBy: none
+		sourceColumn: Part Label
+
+		annotation SummarizationSetBy = User
+
+	partition Part = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DataFolder & "dim_part.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Blanks = Table.ReplaceValue(Promoted, "", null, Replacer.ReplaceValue, Table.ColumnNames(Promoted)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"Part No", type text}, {"Part Name", type text}, {"Grade", type text}, {"Catalogue Status", type text}, {"Fits", type text}, {"Family", type text}, {"First Sale", type date}, {"Last Sale", type date}, {"Lifetime Pcs", type number}, {"Family Mix", type number}, {"ABC", type text}}, "en-US"),
+				    Label = Table.AddColumn(Typed, "Part Label", each [Part No] & "  ·  " & [Part Name], type text)
+				in
+				    Label
+
+	annotation PBI_ResultType = Table
+

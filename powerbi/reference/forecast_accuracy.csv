@@ -1,0 +1,9 @@
+Horizon,Volume Tier,Tests,WAPE,Bias
+1 year ahead,1  <100 pcs/yr,135.0,0.594,-0.247
+1 year ahead,2  100-300,86.0,0.504,-0.144
+1 year ahead,"3  300-1,000",62.0,0.415,-0.137
+1 year ahead,"4  1,000+",6.0,0.397,0.007
+2 years ahead,1  <100 pcs/yr,99.0,0.591,-0.139
+2 years ahead,2  100-300,48.0,0.54,-0.12
+2 years ahead,"3  300-1,000",42.0,0.429,-0.032
+2 years ahead,"4  1,000+",2.0,0.216,0.172
