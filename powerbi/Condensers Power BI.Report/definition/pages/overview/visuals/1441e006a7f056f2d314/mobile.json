@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.3.0/schema.json",
+  "position": {
+    "x": 8,
+    "y": 188,
+    "z": 700,
+    "width": 240,
+    "height": 40,
+    "tabOrder": 700
+  },
+  "objects": {
+    "general": [
+      {
+        "properties": {
+          "paragraphs": [
+            {
+              "textRuns": [
+                {
+                  "value": "FY27-28  \u00b7  Apr 2027 - Mar 2028",
+                  "textStyle": {
+                    "fontSize": "8pt",
+                    "color": "#9E9D98"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

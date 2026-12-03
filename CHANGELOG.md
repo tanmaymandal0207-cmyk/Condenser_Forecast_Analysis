@@ -1,5 +1,25 @@
 # Changelog
 
+## 3 Dec 2026 — Forecast, Power BI dashboard and quarterly order plan
+
+### Added
+- `docs/forecast-method.md`: run-rate × lifecycle-curve method, the 19 basis families (6 complete, 13 still selling), curve table, seasonality, order timing, worked example for PC-86539, backtest by volume tier, limitations.
+- `docs/dashboard.md`: the six-page Power BI dashboard (Overview, Order plan, Part explorer, Buy plan, Lifecycle, Method), order logic with the 6-month lead time, model tables and relationships, design and phone layout, client hand-over of 2 Dec 2026.
+- `forecast/`: scripts for the forecast build and backtest, family mapping, Power BI CSV export, Power BI model (TMDL) and report (PBIR) generators, and the client Excel order plan. Anonymised `PC-` codes, local placeholder paths.
+- `powerbi/`: the dashboard as a Power BI Project (report and model as text, no data, no cache).
+- `assets/screenshots/`: Overview, Order plan, Part explorer (PC-86539), Lifecycle and phone-layout screenshots, taken from an anonymised copy; shown in the README and `docs/dashboard.md`.
+- `powerbi/`: added the remaining project files (`definition.pbir`, `.platform`, `version.json`, base theme, `definition.pbism`, `database.tmdl`, culture file) so the `.pbip` opens in Power BI Desktop.
+
+### Changed
+- README: Power BI badge and status; Phase 2 marked as forecast delivered; new *Phase 2: Forecast & Order Plan* section (flow, results, actual + forecast chart); data-foundation figures updated to 337,777.5 pcs after the client's updated master list (23 Nov 2026: 166 of 170 new codes matched, 75 code decisions, item B closed); FY chart on the current basis; tools, limitations, repository tree and status table.
+- `deliverables/README.md`: dashboard and Excel order plan added to the index.
+- `.gitignore`: also excludes Python caches and Power BI caches / local settings.
+
+### Results
+- FY 2027–28 base forecast 18,326 pcs (−14.1% on the FY 2026–27 outlook of 21,337); FY 2028–29 15,607.
+- Order to place Oct–Dec 2026 for the Apr–Jun 2027 peak: 8,333 pcs base, 12,138 with safety, across 291 parts.
+- Total ties to the database: 337,777.5 pcs, 354 parts, 0 duplicates.
+
 ## 21 Nov 2026 — README cross-links
 
 ### Added

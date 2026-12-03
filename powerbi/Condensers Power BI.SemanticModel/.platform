@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Condensers Power BI"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "0ecaab6d-a313-4f60-b800-88929f500d8a"
+  }
+}

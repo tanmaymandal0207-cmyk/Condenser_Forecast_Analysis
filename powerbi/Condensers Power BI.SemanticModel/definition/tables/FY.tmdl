@@ -1,0 +1,43 @@
+/// Financial year Apr-Mar, FY09-10 to FY28-29.
+table FY
+	lineageTag: 7ebe1a91-b85e-4351-ac3a-90c7cda078e6
+
+	column 'FY Start'
+		dataType: int64
+		formatString: 0
+		lineageTag: 41a0c2ab-23ef-4bf7-b0ec-e98dedb702e8
+		summarizeBy: none
+		sourceColumn: FY Start
+
+		annotation SummarizationSetBy = User
+
+	column FY
+		dataType: string
+		lineageTag: def28bff-641d-4b6a-8140-6a64fe03832d
+		summarizeBy: none
+		sourceColumn: FY
+		sortByColumn: 'FY Start'
+
+		annotation SummarizationSetBy = User
+
+	column 'Period Type'
+		dataType: string
+		lineageTag: b9ad2fe8-e296-4e52-a0dc-f998e476a559
+		summarizeBy: none
+		sourceColumn: Period Type
+
+		annotation SummarizationSetBy = User
+
+	partition FY = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromList(List.Numbers(2009, 20), Splitter.SplitByNothing(), {"FY Start"}),
+				    Typed = Table.TransformColumnTypes(Source, {{"FY Start", Int64.Type}}),
+				    Label = Table.AddColumn(Typed, "FY", each "FY" & Text.End(Text.From([FY Start]), 2) & "-" & Text.End(Text.From([FY Start] + 1), 2), type text),
+				    PType = Table.AddColumn(Label, "Period Type", each if [FY Start] < 2026 then "Actual" else if [FY Start] = 2026 then "Actual Apr-Oct + forecast" else "Forecast", type text)
+				in
+				    PType
+
+	annotation PBI_ResultType = Table
+

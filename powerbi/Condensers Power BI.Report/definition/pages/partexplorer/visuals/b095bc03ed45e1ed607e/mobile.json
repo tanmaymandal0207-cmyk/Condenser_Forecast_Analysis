@@ -1,0 +1,45 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.3.0/schema.json",
+  "position": {
+    "x": 0,
+    "y": 26,
+    "z": 300,
+    "width": 320,
+    "height": 58,
+    "tabOrder": 300
+  },
+  "objects": {
+    "general": [
+      {
+        "properties": {
+          "paragraphs": [
+            {
+              "textRuns": [
+                {
+                  "value": "Part Explorer",
+                  "textStyle": {
+                    "fontSize": "16pt",
+                    "color": "#141414",
+                    "fontWeight": "bold",
+                    "fontFamily": "Segoe UI Semibold"
+                  }
+                }
+              ]
+            },
+            {
+              "textRuns": [
+                {
+                  "value": "Pick one part: its sales history, forecast, and when and how much to order it.",
+                  "textStyle": {
+                    "fontSize": "8pt",
+                    "color": "#8C8B86"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

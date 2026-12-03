@@ -19,3 +19,10 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Python / Power BI local files
+__pycache__/
+*.pyc
+cache.abf
+localSettings.json
+.pbi/cache.abf
