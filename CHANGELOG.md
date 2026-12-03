@@ -1,5 +1,15 @@
 # Changelog
 
+## 3 Dec 2026 — Power BI dashboard
+
+### Added
+- `dashboard/`: screenshots of the Overview and Order plan pages of the pilot's Power BI report (anonymised `PC-` codes).
+- README: Power BI Dashboard section (forecast method, FY27-28 outlook, quarterly order plan with the 6-month lead time), Power BI badge and a Dashboard link in the section navigation.
+
+### Changed
+- README: status badge now reads "pilot dashboard delivered".
+- README: author footer now includes the GitHub profile link.
+
 ## 21 Nov 2026 — README cross-links
 
 ### Added
