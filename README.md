@@ -5,16 +5,18 @@
 <p align="center">
   <img alt="Excel" src="https://img.shields.io/badge/Excel-Power%20Query-217346?logo=microsoftexcel&logoColor=white">
   <img alt="BigQuery" src="https://img.shields.io/badge/BigQuery-SQL-4285F4?logo=googlebigquery&logoColor=white">
+  <img alt="Power BI" src="https://img.shields.io/badge/Power%20BI-Dashboard-F2C811?logo=powerbi&logoColor=black">
   <img alt="Python" src="https://img.shields.io/badge/Python-pandas-3776AB?logo=python&logoColor=white">
   <img alt="Period" src="https://img.shields.io/badge/history-Apr%202009%20%E2%80%93%20Oct%202026-0B2038">
   <img alt="Domain" src="https://img.shields.io/badge/domain-automotive%20aftermarket-0B2038">
-  <img alt="Status" src="https://img.shields.io/badge/status-data%20migrated%20%C2%B7%20awaiting%20client%20confirmation-1D6EF7">
+  <img alt="Status" src="https://img.shields.io/badge/status-pilot%20dashboard%20delivered-1D6EF7">
 </p>
 
 <p align="center">
   <a href="#-business-question">Question</a> ·
   <a href="#-key-observations">Observations</a> ·
   <a href="#️-phase-2-forecasting-pilot-data-foundation">Pilot</a> ·
+  <a href="#-power-bi-dashboard">Dashboard</a> ·
   <a href="#-methodology">Methodology</a> ·
   <a href="#️-data-limitations">Limitations</a> ·
   <a href="#-repository-structure">Structure</a> ·
@@ -104,6 +106,22 @@ xychart-beta
 
 Design and rules: [data model](docs/data-model.md) · SQL: [`sql/`](sql/) · Excel loader: [`pipeline/`](pipeline/).
 
+## 📊 Power BI Dashboard
+
+The pilot's output: a six-page Power BI report for the client's purchasing team and management (Overview · Order plan · Part explorer · Buy plan · Lifecycle · Method), built on the Phase 2 condenser series. Snapshot as at 29 Nov 2026, with data to Oct 2026.
+
+**Forecast method:** run-rate × lifecycle curve by model age, across 354 own-brand condenser parts in 135 car families.
+
+<p align="center"><img src="dashboard/overview_1.png" alt="Condenser Demand Outlook – Overview page" width="100%"></p>
+
+**Overview:** FY27-28 base forecast of 18,326 pcs, 14.1% below the FY26-27 outlook of 21,337 pcs (Apr–Oct actual plus forecast) as Gen2-era car families run down. Also shows each family's forecast against its own peak, the top 10 families, and actual vs forecast by year since FY09-10.
+
+<p align="center"><img src="dashboard/order-plan_1.png" alt="Quarterly Order Plan page" width="100%"></p>
+
+**Order plan:** about six months pass between placing an order and receiving stock, so the order quarter is the need quarter minus two. The page shows how much of each part to order this quarter (8,333 pcs base, 12,138 with safety stock, for the Apr–Jun 27 peak), filterable by part, ABC class and stocking stage.
+
+Quantities are gross, before stock on hand and open purchase orders. The Power BI project file and the client's order plan are not published; the screenshots use the anonymised `PC-` part codes.
+
 ## 🧭 Methodology
 
 1. **Data preparation:** standardise challan product descriptions and resolve inconsistent product references.
@@ -138,6 +156,7 @@ Condenser_Forecast_Analysis/
 ├── .gitattributes / .gitignore     line endings; client data kept out
 ├── assets/
 │   └── banner.svg
+├── dashboard/                      Power BI screenshots: Overview, Order plan
 ├── docs/
 │   ├── glossary.md                 challan, fitment, PC- codes and other terms
 │   ├── data-requirements.md        data request list for the validation steps
