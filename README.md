@@ -144,6 +144,26 @@ xychart-beta
 ```
 <sub>FY 2026–27 = Apr–Oct actual + Nov–Mar forecast; FY 2027–28 and 2028–29 are base forecasts. The fall comes from large families whose cars ended production years ago (Swift gen2 / Ertiga, Wagon R 2010, i20, Etios, Beat) moving into run-down.</sub>
 
+### Dashboard screenshots
+
+<sub>Screenshots are taken from an anonymised copy: part codes use the `PC-` prefix and the brand is not named. Figures are the real forecast outputs.</sub>
+
+**Overview** · management view: FY outlook, order by 31 Dec, top car families, actual vs forecast
+![Overview page](assets/screenshots/overview.png)
+
+**Order plan** · purchasing view: what to order in which quarter, given the 6-month lead time
+![Order plan page](assets/screenshots/order-plan.png)
+
+<table>
+<tr>
+<td width="72%"><b>Part explorer</b> · one part end to end (PC-86539, Swift gen2 / Ertiga)<br><img src="assets/screenshots/part-explorer.png" alt="Part explorer page"></td>
+<td width="28%"><b>Phone layout</b> · Overview<br><img src="assets/screenshots/mobile-overview.png" alt="Phone layout of the Overview page"></td>
+</tr>
+</table>
+
+**Lifecycle** · lifecycle curve, seasonality, stocking rule and every family's stage
+![Lifecycle page](assets/screenshots/lifecycle.png)
+
 **Delivered to the client (2 Dec 2026):** a six-page Power BI dashboard (Overview · Order plan · Part explorer · Buy plan · Lifecycle · Method) with a phone layout, its PDF export, and an Excel order plan with input columns for stock on hand and open POs. Dashboard guide: [docs/dashboard.md](docs/dashboard.md) · scripts: [`forecast/`](forecast/) · report and model as text: [`powerbi/`](powerbi/).
 
 ## 🧭 Methodology
@@ -180,7 +200,8 @@ Condenser_Forecast_Analysis/
 ├── CHANGELOG.md                    what changed and when
 ├── .gitattributes / .gitignore     line endings; client data kept out
 ├── assets/
-│   └── banner.svg
+│   ├── banner.svg
+│   └── screenshots/                dashboard screenshots (anonymised copy)
 ├── docs/
 │   ├── glossary.md                 challan, fitment, PC- codes and other terms
 │   ├── data-requirements.md        data request list for the validation steps

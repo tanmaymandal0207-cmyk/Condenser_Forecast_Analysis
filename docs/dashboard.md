@@ -15,6 +15,10 @@ A six-page Power BI report for the client's purchasing team and management. It a
 | 5 | **Lifecycle** | Both | Lifecycle curve, seasonality, stocking rule by model age, every family's stage and outlook |
 | 6 | **Method** | Both | Reconciliation (337,777.5 pcs ties to the database), method, backtest accuracy, launch years to confirm |
 
+Screenshots (anonymised copy, real figures): [Overview](../assets/screenshots/overview.png) · [Order plan](../assets/screenshots/order-plan.png) · [Part explorer](../assets/screenshots/part-explorer.png) · [Lifecycle](../assets/screenshots/lifecycle.png) · [Phone layout](../assets/screenshots/mobile-overview.png)
+
+![Order plan page](../assets/screenshots/order-plan.png)
+
 A **car family** filter sits in the top bar of every page and is synced across pages (search + select all). A pill page-switcher runs across the top.
 
 ## Order logic
