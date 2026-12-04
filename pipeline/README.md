@@ -1,5 +1,7 @@
 # Pipeline
 
+[← Back to README](../README.md)
+
 [`excel_to_long.py`](excel_to_long.py) turns the client's yearly sales workbooks (one row per item, a column per month) into the monthly long table and lookup files loaded into BigQuery.
 
 ```mermaid
