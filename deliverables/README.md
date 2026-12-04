@@ -1,5 +1,7 @@
 # Deliverables
 
+[← Back to README](../README.md)
+
 Client-facing material produced from the research brief. Phase 1 figures come from the client's challan dispatch history (Apr 2009 – May 2019); Phase 2 adds the yearly sales files (Apr 2019 – Oct 2026). Customer, distributor and price detail are withheld.
 
 | File | Purpose | Status |
