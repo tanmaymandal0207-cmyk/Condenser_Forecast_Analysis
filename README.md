@@ -177,7 +177,7 @@ Source challans, distributor-level transactions and price lists are **not** publ
 
 ## 🚦 Status & Next Steps
 
-**Phase 1:** first draft, under validation. **Phase 2:** condenser data migrated and checked; waiting on the client's answers to open items A–F.
+**Phase 1:** first draft, under validation. **Phase 2:** condenser data migrated and checked; forecast and quarterly order plan delivered to the client as a [Power BI dashboard](#-power-bi-dashboard) (2 Dec 2026). Remaining open items are with the client.
 
 The data needed for each step below, and the checks it must pass, is listed in [data requirements](docs/data-requirements.md).
 
@@ -185,8 +185,9 @@ The data needed for each step below, and the checks it must pass, is listed in [
 |---|---|---|---|
 | 1 | Load 2019–2026 Excel files and the challan register into one database | 2 | ✅ Done |
 | 2 | Resolve old challan codes against the master list | 2 | ✅ Done (47 of 47) |
-| 3 | Confirm 170 new 2019–2026 codes, the FY 2022–23 spike and the Apr–May 2019 overlap | 2 | ⏳ With client |
-| 4 | Quarterly forecast: trend, seasonality, baseline | 2 | Next |
+| 3 | Confirm 170 new 2019–2026 codes, the FY 2022–23 spike and the Apr–May 2019 overlap | 2 | ⏳ New codes resolved against the updated master (item B closed); spike and overlap with client |
+| 4 | Quarterly forecast: run-rate × lifecycle curve, with a quarterly order plan for the 6-month lead time | 2 | ✅ Done (Power BI, Dec 2026) |
+| 4a | Net the order plan against stock on hand and open purchase orders | 2 | Next |
 | 5 | Add external factors: raw materials, crude oil, sea freight, car sales | 2 | Later |
 | 6 | Classify PC-86539 (and other multi-fitment codes) by vehicle application | 1 | Open |
 | 7 | Test supplier substitution at distributor level using full purchase history | 1 | Open |
