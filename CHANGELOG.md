@@ -1,5 +1,10 @@
 # Changelog
 
+## 7 Dec 2026 — Pipeline setup
+
+### Added
+- `pipeline/requirements.txt`: pandas, numpy and openpyxl for `excel_to_long.py`; the pipeline README now installs from it.
+
 ## 3 Dec 2026 — Power BI dashboard
 
 ### Added

@@ -16,7 +16,7 @@ flowchart LR
 ## Run
 
 ```bash
-pip install pandas openpyxl
+pip install -r requirements.txt   # pandas, numpy, openpyxl
 python excel_to_long.py --input data/yearly --master data/master.tsv --out out/
 ```
 
