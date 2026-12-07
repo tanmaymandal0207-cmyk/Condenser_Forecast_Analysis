@@ -1,0 +1,5 @@
+# Python packages for excel_to_long.py
+# Install with: pip install -r requirements.txt
+pandas>=1.5
+numpy>=1.23
+openpyxl>=3.0   # engine pandas.read_excel uses for .xlsx files
